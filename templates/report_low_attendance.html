@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Low Attendance Alert{% endblock %}
+{% block page_title %}Low Attendance Alert (<{{ threshold }}%){% endblock %}
+{% block content %}
+<div class="alert alert-warning mb-2">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span>These students have attendance below {{ threshold }}% and need attention!</span>
+</div>
+
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-exclamation-circle"></i> Students with Low Attendance</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Course</th>
+                <th>Total Classes</th>
+                <th>Attended</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if data %}
+                {% for row in data %}
+                <tr class="text-danger">
+                    <td>{{ row.student_name }}</td>
+                    <td>{{ row.email }}</td>
+                    <td>{{ row.department_name }}</td>
+                    <td>{{ row.course_name }}</td>
+                    <td>{{ row.total_classes }}</td>
+                    <td>{{ row.attended }}</td>
+                    <td><strong>{{ "%.2f"|format(row.attendance_percentage) }}%</strong></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <span style="color: green;">✓ Great! No students with low attendance.</span>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

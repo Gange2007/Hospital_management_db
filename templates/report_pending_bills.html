@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Pending Bills Report{% endblock %}
+{% block page_title %}Outstanding Payments{% endblock %}
+{% block content %}
+<div class="alert alert-warning mb-2">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span>These bills are pending payment and need attention!</span>
+</div>
+
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-exclamation-circle"></i> Pending Bills</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <table>
+        <thead><tr><th>Bill ID</th><th>Patient</th><th>Phone</th><th>Bill Date</th><th>Amount (₹)</th><th>Status</th><th>Days Pending</th></tr></thead>
+        <tbody>
+            {% if data %}
+                {% for row in data %}
+                <tr class="{% if row.days_pending > 30 %}text-danger{% endif %}">
+                    <td>{{ row.bill_id }}</td>
+                    <td>{{ row.patient_name }}</td>
+                    <td>{{ row.patient_phone }}</td>
+                    <td>{{ row.bill_date }}</td>
+                    <td>₹{{ "%.2f"|format(row.total_amount) }}</td>
+                    <td>{{ row.payment_status }}</td>
+                    <td><strong>{{ row.days_pending }} days</strong></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="7" class="text-center"><span style="color: green;">✓ All bills are paid!</span></td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

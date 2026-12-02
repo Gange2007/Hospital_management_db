@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Rooms{% endblock %}
+{% block page_title %}Room Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-bed"></i> Add New Room</h2>
+    <form method="POST" action="{{ url_for('add_room') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="room_number" class="required">Room Number</label>
+                <input type="text" id="room_number" name="room_number" required>
+            </div>
+            <div class="form-group">
+                <label for="room_type" class="required">Room Type</label>
+                <select id="room_type" name="room_type" required>
+                    <option value="">Select Type</option>
+                    <option value="General">General</option>
+                    <option value="Semi-Private">Semi-Private</option>
+                    <option value="Private">Private</option>
+                    <option value="ICU">ICU</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="floor_number" class="required">Floor Number</label>
+                <input type="number" id="floor_number" name="floor_number" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="capacity" class="required">Capacity</label>
+                <input type="number" id="capacity" name="capacity" min="1" max="4" required>
+            </div>
+            <div class="form-group">
+                <label for="charges_per_day" class="required">Charges/Day (₹)</label>
+                <input type="number" id="charges_per_day" name="charges_per_day" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="status" class="required">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Available">Available</option>
+                    <option value="Occupied">Occupied</option>
+                    <option value="Under Maintenance">Under Maintenance</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Add Room</button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-bed"></i> All Rooms ({{ rooms|length }})</h2></div>
+    <table>
+        <thead><tr><th>Room No</th><th>Type</th><th>Floor</th><th>Capacity</th><th>Charges/Day</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for room in rooms %}
+            <tr>
+                <td>{{ room.room_number }}</td>
+                <td>{{ room.room_type }}</td>
+                <td>{{ room.floor_number }}</td>
+                <td>{{ room.capacity }}</td>
+                <td>₹{{ "%.2f"|format(room.charges_per_day) }}</td>
+                <td><span class="badge badge-{{ 'success' if room.status == 'Available' else 'danger' if room.status == 'Occupied' else 'warning' }}">{{ room.status }}</span></td>
+                <td>
+                    <a href="{{ url_for('delete_room', room_id=room.room_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this room?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>.badge{padding:4px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;}
+.badge-success{background:#d1fae5;color:#065f46;}.badge-danger{background:#fee2e2;color:#991b1b;}.badge-warning{background:#fef3c7;color:#92400e;}</style>
+{% endblock %}

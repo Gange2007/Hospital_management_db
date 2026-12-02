@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block page_title %}Billing Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-file-invoice-dollar"></i> Generate New Bill</h2>
+    <form method="POST" action="{{ url_for('add_bill') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="patient_id" class="required">Patient</label>
+                <select id="patient_id" name="patient_id" required>
+                    <option value="">Select Patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.patient_id }}">{{ patient.patient_name }} ({{ patient.phone }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bill_date" class="required">Bill Date</label>
+                <input type="date" id="bill_date" name="bill_date" required>
+            </div>
+            <div class="form-group">
+                <label for="consultation_charges">Consultation Charges (₹)</label>
+                <input type="number" id="consultation_charges" name="consultation_charges" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+                <label for="room_charges">Room Charges (₹)</label>
+                <input type="number" id="room_charges" name="room_charges" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+                <label for="medicine_charges">Medicine Charges (₹)</label>
+                <input type="number" id="medicine_charges" name="medicine_charges" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+                <label for="lab_charges">Lab Charges (₹)</label>
+                <input type="number" id="lab_charges" name="lab_charges" min="0" step="0.01" value="0">
+            </div>
+            <div class="form-group">
+                <label for="other_charges">Other Charges (₹)</label>
+                <input type="number" id="other_charges" name="other_charges" min="0" step="0.01" value="0">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Generate Bill</button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-file-invoice"></i> All Bills ({{ bills|length }})</h2></div>
+    <table>
+        <thead><tr><th>Bill ID</th><th>Patient</th><th>Date</th><th>Total Amount</th><th>Payment Status</th><th>Payment Date</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>{{ bill.bill_id }}</td>
+                <td>{{ bill.patient_name }}</td>
+                <td>{{ bill.bill_date }}</td>
+                <td>₹{{ "%.2f"|format(bill.total_amount) }}</td>
+                <td><span class="badge badge-{{ 'success' if bill.payment_status == 'Paid' else 'warning' if bill.payment_status == 'Partial' else 'danger' }}">{{ bill.payment_status }}</span></td>
+                <td>{{ bill.payment_date or 'N/A' }}</td>
+                <td>
+                    {% if bill.payment_status != 'Paid' %}
+                    <button class="btn btn-sm btn-success" onclick="document.getElementById('pay-{{ bill.bill_id }}').style.display='block'"><i class="fas fa-money-bill"></i> Pay</button>
+                    <div id="pay-{{ bill.bill_id }}" style="display:none;margin-top:5px;">
+                        <form method="POST" action="{{ url_for('update_bill_payment', bill_id=bill.bill_id) }}" style="display:inline;">
+                            <select name="payment_status" required style="font-size:0.8rem;padding:3px;">
+                                <option value="Paid">Paid</option>
+                                <option value="Partial">Partial</option>
+                            </select>
+                            <input type="date" name="payment_date" required style="font-size:0.8rem;padding:3px;">
+                            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>.badge{padding:4px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;}
+.badge-success{background:#d1fae5;color:#065f46;}.badge-warning{background:#fef3c7;color:#92400e;}.badge-danger{background:#fee2e2;color:#991b1b;}</style>
+{% endblock %}

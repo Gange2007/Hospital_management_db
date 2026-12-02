@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}View Patient{% endblock %}
+{% block page_title %}Patient Details{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="table-header" style="margin-bottom: 20px;">
+        <h2><i class="fas fa-user"></i> {{ patient.patient_name }}</h2>
+        <a href="{{ url_for('patients') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Personal Information</h3>
+            <p><strong>Patient ID:</strong> {{ patient.patient_id }}</p>
+            <p><strong>Email:</strong> {{ patient.email or 'N/A' }}</p>
+            <p><strong>Phone:</strong> {{ patient.phone }}</p>
+            <p><strong>Gender:</strong> {{ patient.gender }}</p>
+            <p><strong>DOB:</strong> {{ patient.date_of_birth }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Medical Information</h3>
+            <p><strong>Blood Group:</strong> {{ patient.blood_group or 'N/A' }}</p>
+            <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact or 'N/A' }}</p>
+            <p><strong>Address:</strong> {{ patient.address or 'N/A' }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-history"></i> Visit History</h2></div>
+    <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Doctor</th><th>Reason</th><th>Diagnosis</th><th>Status</th></tr></thead>
+        <tbody>
+            {% if visits %}
+                {% for visit in visits %}
+                <tr>
+                    <td>{{ visit.appointment_date }}</td>
+                    <td>{{ visit.appointment_time }}</td>
+                    <td>{{ visit.doctor_name }} ({{ visit.specialization }})</td>
+                    <td>{{ visit.reason or 'N/A' }}</td>
+                    <td>{{ visit.diagnosis or 'N/A' }}</td>
+                    <td>{{ visit.status }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="6" class="text-center">No visit history</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

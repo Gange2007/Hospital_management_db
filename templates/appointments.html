@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block page_title %}Appointment Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-calendar-plus"></i> Book New Appointment</h2>
+    <form method="POST" action="{{ url_for('add_appointment') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="patient_id" class="required">Patient</label>
+                <select id="patient_id" name="patient_id" required>
+                    <option value="">Select Patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.patient_id }}">{{ patient.patient_name }} ({{ patient.phone }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="doctor_id" class="required">Doctor</label>
+                <select id="doctor_id" name="doctor_id" required>
+                    <option value="">Select Doctor</option>
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.doctor_id }}">{{ doctor.doctor_name }} - {{ doctor.specialization }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="appointment_date" class="required">Date</label>
+                <input type="date" id="appointment_date" name="appointment_date" required>
+            </div>
+            <div class="form-group">
+                <label for="appointment_time" class="required">Time</label>
+                <input type="time" id="appointment_time" name="appointment_time" required>
+            </div>
+            <div class="form-group">
+                <label for="reason">Reason for Visit</label>
+                <input type="text" id="reason" name="reason" placeholder="Brief description">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Book Appointment</button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-calendar-check"></i> All Appointments ({{ appointments|length }})</h2></div>
+    <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Reason</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for apt in appointments %}
+            <tr>
+                <td>{{ apt.appointment_id }}</td>
+                <td>{{ apt.patient_name }}</td>
+                <td>{{ apt.doctor_name }}</td>
+                <td>{{ apt.appointment_date }}</td>
+                <td>{{ apt.appointment_time }}</td>
+                <td><span class="badge badge-{{ 'success' if apt.status == 'Completed' else 'info' }}">{{ apt.status }}</span></td>
+                <td>{{ apt.reason or 'N/A' }}</td>
+                <td>
+                    <a href="{{ url_for('delete_appointment', appointment_id=apt.appointment_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Cancel this appointment?')"><i class="fas fa-times"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>.badge{padding:4px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;}
+.badge-success{background:#d1fae5;color:#065f46;}.badge-info{background:#dbeafe;color:#1e40af;}</style>
+{% endblock %}

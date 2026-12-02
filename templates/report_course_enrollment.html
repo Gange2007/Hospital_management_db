@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Course Enrollment Report{% endblock %}
+{% block page_title %}Course Popularity Report{% endblock %}
+{% block content %}
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-chart-bar"></i> Enrollment Statistics by Course</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Code</th>
+                <th>Credits</th>
+                <th>Faculty</th>
+                <th>Total Enrollments</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.course_name }}</td>
+                <td>{{ row.course_code }}</td>
+                <td>{{ row.credits }}</td>
+                <td>{{ row.faculty_name }}</td>
+                <td><strong>{{ row.total_enrollments }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

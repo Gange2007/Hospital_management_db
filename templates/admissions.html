@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Admissions{% endblock %}
+{% block page_title %}Patient Admission Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-hospital-user"></i> Admit New Patient</h2>
+    <form method="POST" action="{{ url_for('add_admission') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="patient_id" class="required">Patient</label>
+                <select id="patient_id" name="patient_id" required>
+                    <option value="">Select Patient</option>
+                    {% for patient in patients %}
+                    <option value="{{ patient.patient_id }}">{{ patient.patient_name }} ({{ patient.phone }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="room_id" class="required">Room</label>
+                <select id="room_id" name="room_id" required>
+                    <option value="">Select Available Room</option>
+                    {% for room in rooms %}
+                    <option value="{{ room.room_id }}">{{ room.room_number }} - {{ room.room_type }} (₹{{ room.charges_per_day }}/day)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="doctor_id" class="required">Attending Doctor</label>
+                <select id="doctor_id" name="doctor_id" required>
+                    <option value="">Select Doctor</option>
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.doctor_id }}">{{ doctor.doctor_name }} - {{ doctor.specialization }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="admission_date" class="required">Admission Date</label>
+                <input type="date" id="admission_date" name="admission_date" required>
+            </div>
+            <div class="form-group">
+                <label for="admission_reason" class="required">Reason for Admission</label>
+                <input type="text" id="admission_reason" name="admission_reason" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Admit Patient</button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-procedures"></i> All Admissions ({{ admissions|length }})</h2></div>
+    <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Room</th><th>Doctor</th><th>Admission Date</th><th>Discharge Date</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for adm in admissions %}
+            <tr>
+                <td>{{ adm.admission_id }}</td>
+                <td>{{ adm.patient_name }}</td>
+                <td>{{ adm.room_number }} ({{ adm.room_type }})</td>
+                <td>{{ adm.doctor_name }}</td>
+                <td>{{ adm.admission_date }}</td>
+                <td>{{ adm.discharge_date or 'Active' }}</td>
+                <td><span class="badge badge-{{ 'success' if adm.status == 'Discharged' else 'warning' }}">{{ adm.status }}</span></td>
+                <td>
+                    {% if adm.status == 'Active' %}
+                    <button class="btn btn-sm btn-success" onclick="document.getElementById('discharge-{{ adm.admission_id }}').style.display='block'"><i class="fas fa-sign-out-alt"></i> Discharge</button>
+                    <div id="discharge-{{ adm.admission_id }}" style="display:none;margin-top:5px;">
+                        <form method="POST" action="{{ url_for('discharge_admission', admission_id=adm.admission_id) }}" style="display:inline;">
+                            <input type="date" name="discharge_date" required style="font-size:0.8rem;padding:3px;">
+                            <input type="text" name="treatment_summary" placeholder="Summary" style="font-size:0.8rem;padding:3px;">
+                            <button type="submit" class="btn btn-sm btn-primary">Confirm</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>.badge{padding:4px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;}
+.badge-success{background:#d1fae5;color:#065f46;}.badge-warning{background:#fef3c7;color:#92400e;}</style>
+{% endblock %}

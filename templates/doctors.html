@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block page_title %}Doctor Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-user-md"></i> Add New Doctor</h2>
+    <form method="POST" action="{{ url_for('add_doctor') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="doctor_name" class="required">Doctor Name</label>
+                <input type="text" id="doctor_name" name="doctor_name" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="required">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}">
+            </div>
+            <div class="form-group">
+                <label for="specialization" class="required">Specialization</label>
+                <input type="text" id="specialization" name="specialization" required placeholder="e.g., Cardiologist">
+            </div>
+            <div class="form-group">
+                <label for="qualification">Qualification</label>
+                <input type="text" id="qualification" name="qualification" placeholder="e.g., MD, DM">
+            </div>
+            <div class="form-group">
+                <label for="department_id" class="required">Department</label>
+                <select id="department_id" name="department_id" required>
+                    <option value="">Select Department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept.department_id }}">{{ dept.department_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="consultation_fee" class="required">Consultation Fee (₹)</label>
+                <input type="number" id="consultation_fee" name="consultation_fee" min="0" step="0.01" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Add Doctor</button>
+    </form>
+</div>
+
+<div class="form-container mt-2">
+    <form method="GET" action="{{ url_for('doctors') }}" class="search-form">
+        <div class="form-group" style="flex: 1;">
+            <input type="text" name="search" placeholder="Search by name or specialization..." value="{{ search_term }}">
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+        {% if search_term %}<a href="{{ url_for('doctors') }}" class="btn btn-warning"><i class="fas fa-times"></i> Clear</a>{% endif %}
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-user-md"></i> All Doctors ({{ doctors|length }})</h2></div>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Specialization</th><th>Department</th><th>Fee (₹)</th><th>Phone</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.doctor_id }}</td>
+                <td>{{ doctor.doctor_name }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>{{ doctor.department_name or 'N/A' }}</td>
+                <td>₹{{ "%.2f"|format(doctor.consultation_fee) }}</td>
+                <td>{{ doctor.phone or 'N/A' }}</td>
+                <td>
+                    <a href="{{ url_for('delete_doctor', doctor_id=doctor.doctor_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this doctor?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>.search-form{display:flex;gap:10px;align-items:center;}</style>
+{% endblock %}

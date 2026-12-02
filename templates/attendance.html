@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block page_title %}Attendance Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-calendar-check"></i> Mark Attendance</h2>
+    <form method="POST" action="{{ url_for('add_attendance') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="enrollment_id" class="required">Enrollment (Student-Course)</label>
+                <select id="enrollment_id" name="enrollment_id" required>
+                    <option value="">Select Enrollment</option>
+                    {% for enr in enrollments %}
+                    <option value="{{ enr.enrollment_id }}">{{ enr.student_name }} - {{ enr.course_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="attendance_date" class="required">Date</label>
+                <input type="date" id="attendance_date" name="attendance_date" required value="{{ today }}">
+            </div>
+            <div class="form-group">
+                <label for="status" class="required">Status</label>
+                <select id="status" name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="remarks">Remarks</label>
+                <input type="text" id="remarks" name="remarks" placeholder="Optional remarks">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1">
+            <i class="fas fa-check"></i> Mark Attendance
+        </button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header">
+        <h2><i class="fas fa-list"></i> Recent Attendance Records (Latest 100)</h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for att in attendance %}
+            <tr class="{% if att.status == 'Absent' %}text-danger{% endif %}">
+                <td>{{ att.attendance_id }}</td>
+                <td>{{ att.student_name }}</td>
+                <td>{{ att.course_name }}</td>
+                <td>{{ att.attendance_date }}</td>
+                <td>
+                    {% if att.status == 'Present' %}
+                        <span class="badge badge-success">✓ Present</span>
+                    {% else %}
+                        <span class="badge badge-danger">✗ Absent</span>
+                    {% endif %}
+                </td>
+                <td>{{ att.remarks or 'N/A' }}</td>
+                <td>
+                    <a href="{{ url_for('delete_attendance', attendance_id=att.attendance_id) }}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this attendance record?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+.badge-success { background-color: #d1fae5; color: #065f46; }
+.badge-danger { background-color: #fee2e2; color: #991b1b; }
+</style>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Room Occupancy Report{% endblock %}
+{% block page_title %}Room Occupancy Analysis{% endblock %}
+{% block content %}
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-bed"></i> Room Occupancy by Type</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <table>
+        <thead><tr><th>Room Type</th><th>Total Rooms</th><th>Available</th><th>Occupied</th><th>Maintenance</th><th>Occupancy Rate</th></tr></thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.room_type }}</td>
+                <td>{{ row.total_rooms }}</td>
+                <td>{{ row.available }}</td>
+                <td>{{ row.occupied }}</td>
+                <td>{{ row.maintenance }}</td>
+                <td><strong>{{ "%.2f"|format(row.occupancy_rate) }}%</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

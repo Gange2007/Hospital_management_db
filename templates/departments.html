@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block page_title %}Department Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-building"></i> Add New Department</h2>
+    <form method="POST" action="{{ url_for('add_department') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="department_name" class="required">Department Name</label>
+                <input type="text" id="department_name" name="department_name" required>
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="e.g., Building A, Floor 3">
+            </div>
+            <div class="form-group">
+                <label for="contact_number">Contact Number</label>
+                <input type="tel" id="contact_number" name="contact_number" pattern="[0-9]{10}">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1"><i class="fas fa-save"></i> Add Department</button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header"><h2><i class="fas fa-building"></i> All Departments ({{ departments|length }})</h2></div>
+    <table>
+        <thead><tr><th>ID</th><th>Department Name</th><th>Location</th><th>Contact</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for dept in departments %}
+            <tr>
+                <td>{{ dept.department_id }}</td>
+                <td>{{ dept.department_name }}</td>
+                <td>{{ dept.location or 'N/A' }}</td>
+                <td>{{ dept.contact_number or 'N/A' }}</td>
+                <td>
+                    <a href="{{ url_for('delete_department', department_id=dept.department_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this department?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

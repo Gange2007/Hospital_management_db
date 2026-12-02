@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Student Attendance Report{% endblock %}
+{% block page_title %}Student Attendance Report{% endblock %}
+{% block content %}
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-percentage"></i> Attendance Percentage by Student</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Department</th>
+                <th>Courses Enrolled</th>
+                <th>Total Classes</th>
+                <th>Attended</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr class="{% if row.attendance_percentage < 75 %}text-danger{% endif %}">
+                <td>{{ row.student_name }}</td>
+                <td>{{ row.department_name }}</td>
+                <td>{{ row.courses_enrolled }}</td>
+                <td>{{ row.total_classes }}</td>
+                <td>{{ row.attended }}</td>
+                <td><strong>{{ "%.2f"|format(row.attendance_percentage) }}%</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

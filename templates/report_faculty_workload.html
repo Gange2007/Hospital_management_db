@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Faculty Workload Report{% endblock %}
+{% block page_title %}Faculty Workload Analysis{% endblock %}
+{% block content %}
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-briefcase"></i> Faculty Workload and Student Reach</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Faculty Name</th>
+                <th>Department</th>
+                <th>Courses Taught</th>
+                <th>Total Credits</th>
+                <th>Students Reached</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.faculty_name }}</td>
+                <td>{{ row.department_name }}</td>
+                <td>{{ row.courses_taught }}</td>
+                <td>{{ row.total_credits or 0 }}</td>
+                <td>{{ row.students_reached }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

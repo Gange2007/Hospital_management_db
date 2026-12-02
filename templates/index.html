@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Hospital Management System{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-primary">
+            <div class="stat-icon">
+                <i class="fas fa-user-injured"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.total_patients }}</h3>
+                <p>Total Patients</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-success">
+            <div class="stat-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.total_doctors }}</h3>
+                <p>Doctors</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-info">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.total_appointments }}</h3>
+                <p>Scheduled Appointments</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-warning">
+            <div class="stat-icon">
+                <i class="fas fa-procedures"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.active_admissions }}</h3>
+                <p>Active Admissions</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-purple">
+            <div class="stat-icon">
+                <i class="fas fa-bed"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ stats.available_rooms }}</h3>
+                <p>Available Rooms</p>
+            </div>
+        </div>
+        
+        <div class="stat-card stat-danger">
+            <div class="stat-icon">
+                <i class="fas fa-rupee-sign"></i>
+            </div>
+            <div class="stat-details">
+                <h3>₹{{ "%.2f"|format(stats.total_revenue) }}</h3>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('patients') }}" class="action-btn action-primary">
+                <i class="fas fa-user-plus"></i>
+                <span>Register Patient</span>
+            </a>
+            
+            <a href="{{ url_for('doctors') }}" class="action-btn action-success">
+                <i class="fas fa-user-md"></i>
+                <span>Add Doctor</span>
+            </a>
+            
+            <a href="{{ url_for('appointments') }}" class="action-btn action-info">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Book Appointment</span>
+            </a>
+            
+            <a href="{{ url_for('admissions') }}" class="action-btn action-warning">
+                <i class="fas fa-hospital-user"></i>
+                <span>Admit Patient</span>
+            </a>
+            
+            <a href="{{ url_for('bills') }}" class="action-btn action-purple">
+                <i class="fas fa-file-invoice"></i>
+                <span>Generate Bill</span>
+            </a>
+            
+            <a href="{{ url_for('reports') }}" class="action-btn action-danger">
+                <i class="fas fa-chart-line"></i>
+                <span>View Reports</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- System Info -->
+    <div class="system-info">
+        <h2><i class="fas fa-info-circle"></i> System Information</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Database Status</h3>
+                <p class="status-active"><i class="fas fa-circle"></i> Connected</p>
+                <p>MySQL 8.0</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Application</h3>
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Framework:</strong> Flask + MySQL</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Features</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Patient Management</li>
+                    <li><i class="fas fa-check"></i> Doctor Management</li>
+                    <li><i class="fas fa-check"></i> Appointment Booking</li>
+                    <li><i class="fas fa-check"></i> Billing System</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Project Details</h3>
+                <p><strong>Type:</strong> DBMS Mini Project</p>
+                <p><strong>System:</strong> Hospital Management</p>
+                <p><strong>Year:</strong> 2024-25</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Faculty{% endblock %}
+{% block page_title %}Faculty Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-chalkboard-teacher"></i> Add New Faculty</h2>
+    <form method="POST" action="{{ url_for('add_faculty') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="faculty_name" class="required">Faculty Name</label>
+                <input type="text" id="faculty_name" name="faculty_name" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="required">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}">
+            </div>
+            <div class="form-group">
+                <label for="department_id" class="required">Department</label>
+                <select id="department_id" name="department_id" required>
+                    <option value="">Select Department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept.department_id }}">{{ dept.department_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1">
+            <i class="fas fa-save"></i> Add Faculty
+        </button>
+    </form>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header">
+        <h2><i class="fas fa-users"></i> All Faculty ({{ faculty|length }})</h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in faculty %}
+            <tr>
+                <td>{{ f.faculty_id }}</td>
+                <td>{{ f.faculty_name }}</td>
+                <td>{{ f.email }}</td>
+                <td>{{ f.phone or 'N/A' }}</td>
+                <td>{{ f.department_name }}</td>
+                <td>
+                    <a href="{{ url_for('edit_faculty', faculty_id=f.faculty_id) }}" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="{{ url_for('delete_faculty', faculty_id=f.faculty_id) }}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this faculty member?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

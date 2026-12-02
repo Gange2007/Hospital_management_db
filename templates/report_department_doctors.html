@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Department-wise Doctors Report{% endblock %}
+{% block page_title %}Department-wise Doctor Distribution{% endblock %}
+{% block content %}
+<div class="table-container">
+    <div class="table-header">
+        <h2><i class="fas fa-chart-pie"></i> Doctors by Department</h2>
+        <a href="{{ url_for('reports') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+    <table>
+        <thead><tr><th>Department Name</th><th>Total Doctors</th><th>Avg Consultation Fee</th></tr></thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.department_name }}</td>
+                <td>{{ row.total_doctors }}</td>
+                <td>₹{{ "%.2f"|format(row.avg_consultation_fee or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

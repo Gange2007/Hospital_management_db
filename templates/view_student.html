@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}View Student - {{ student.student_name }}{% endblock %}
+{% block page_title %}Student Details{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="table-header" style="margin-bottom: 20px;">
+        <h2><i class="fas fa-user"></i> {{ student.student_name }}</h2>
+        <a href="{{ url_for('students') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to Students
+        </a>
+    </div>
+    
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Personal Information</h3>
+            <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+            <p><strong>Email:</strong> {{ student.email }}</p>
+            <p><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+            <p><strong>Gender:</strong> {{ student.gender }}</p>
+            <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Academic Information</h3>
+            <p><strong>Department:</strong> {{ student.department_name }}</p>
+            <p><strong>Registered On:</strong> {{ student.created_at }}</p>
+            <p><strong>Total Enrollments:</strong> {{ enrollments|length }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header">
+        <h2><i class="fas fa-book"></i> Enrolled Courses</h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Course Code</th>
+                <th>Credits</th>
+                <th>Enrollment Date</th>
+                <th>Semester</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if enrollments %}
+                {% for enr in enrollments %}
+                <tr>
+                    <td>{{ enr.course_name }}</td>
+                    <td>{{ enr.course_code }}</td>
+                    <td>{{ enr.credits }}</td>
+                    <td>{{ enr.enrollment_date }}</td>
+                    <td>{{ enr.semester or 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No courses enrolled yet</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div class="table-container mt-2">
+    <div class="table-header">
+        <h2><i class="fas fa-percentage"></i> Attendance Summary</h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Total Classes</th>
+                <th>Attended</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if attendance %}
+                {% for att in attendance %}
+                <tr class="{% if att.attendance_percentage < 75 %}text-danger{% endif %}">
+                    <td>{{ att.course_name }}</td>
+                    <td>{{ att.total_classes }}</td>
+                    <td>{{ att.attended }}</td>
+                    <td><strong>{{ "%.2f"|format(att.attendance_percentage) }}%</strong></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">No attendance records yet</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
